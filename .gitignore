@@ -1,0 +1,12 @@
+/build/
+/demo-data/
+*.class
+*.jar
+*.log
+*.properties
+.instance.lock
+.rental-*.tmp
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
