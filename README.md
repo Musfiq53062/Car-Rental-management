@@ -2,6 +2,8 @@
 
 **Java 21 · Swing · Object-Oriented Programming · Local File Persistence**
 
+[**Open the live browser demo ↗**](https://musfiq53062.github.io/Car-Rental-management/) · [Java desktop build instructions](#requirements)
+
 An independent desktop portfolio edition of a car-rental system, developed around account registration, sign-in, vehicle selection and reservation management. This rebuilt version uses a fresh, synthetic catalogue and safe demonstration workflows.
 
 > **Educational desktop demo.** All cars and rates are illustrative. Checkout is a simulation; this application does not process payments, collect card details, or request national identification information.
@@ -18,6 +20,22 @@ An independent desktop portfolio edition of a car-rental system, developed aroun
 - Preserve accounts and reservations in a local file across restarts; enforce a single open instance per data directory.
 - Keyboard-accessible Swing controls, labelled inputs, readable errors, and responsive desktop layouts.
 - Dependency-free regression tests, JAR packaging, and a GitHub Actions check workflow.
+
+## Live browser companion
+
+[**Try RentDrive in your browser**](https://musfiq53062.github.io/Car-Rental-management/)
+
+The interactive GitHub Pages demo mirrors the Java application's six-vehicle catalogue, date constraints, pricing, overlap rules and cancellation behavior through a standalone HTML/CSS/JavaScript implementation. No Java server, real payment, authentication or personally identifying information is involved. Demo reservations are synthetic and remain in the visitor’s own browser storage. The Java Swing application is still the primary implementation.
+
+Run the companion locally:
+
+```bash
+python3 -m http.server 8000 --directory demo
+# Open http://localhost:8000
+node --test demo/tests/rental.test.mjs
+```
+
+The web tests cross-check the catalogue directly against the Java source, and GitHub Pages publication is gated by model and browser-flow checks.
 
 ## Application previews
 
@@ -106,6 +124,7 @@ src/main/java/rental/    application, UI, models, services, storage
 src/test/java/rental/    regression tests and preview renderer
 scripts/                Windows and POSIX build/check scripts
 docs/                   review notes, privacy boundaries and UI previews
+demo/                   separate static browser simulation and its tests
 .github/workflows/       automated checks
 ```
 

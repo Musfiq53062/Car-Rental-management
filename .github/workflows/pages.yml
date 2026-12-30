@@ -1,0 +1,79 @@
+name: Car Rental live demo
+on:
+  push:
+    branches: [main]
+    paths: ['demo/**', 'src/main/java/rental/Car.java', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency:
+  group: car-rental-pages
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Check browser simulation and exact Java catalogue
+        run: |
+          node --check demo/app.mjs
+          node --test demo/tests/rental.test.mjs
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install playwright
+      - run: python -m playwright install --with-deps chromium
+      - name: Verify interactive flow and responsive layout
+        run: python demo/tests/browser_check.py
+      - name: Build static artifact
+        run: |
+          mkdir -p site
+          cp demo/index.html demo/style.css demo/app.mjs demo/rental.mjs site/
+          touch site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        uses: actions/deploy-pages@v4
+        id: deployment
+  verify-production:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify exact production assets
+        env:
+          PAGES_URL: ${{ needs.deploy.outputs.page_url }}
+        run: |
+          python3 - <<'PY'
+          import os, time, urllib.request, hashlib
+          from pathlib import Path
+          base=os.environ["PAGES_URL"].rstrip("/")+"/"
+          for name in ["index.html", "style.css", "app.mjs", "rental.mjs"]:
+              expected=Path("demo",name).read_bytes()
+              for attempt in range(10):
+                  try:
+                      with urllib.request.urlopen(base+name+"?verify="+os.environ["GITHUB_SHA"],timeout=15) as response:
+                          actual=response.read()
+                      if hashlib.sha256(actual).digest()==hashlib.sha256(expected).digest(): break
+                  except Exception: pass
+                  time.sleep(5)
+              else: raise SystemExit("Production mismatch: "+name)
+              print("Exact deployed asset:",name)
+          PY

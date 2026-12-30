@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive car rental management portfolio demo: explore a synthetic fleet, quote dates and simulate a reservation.">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none';">
+  <title>Car Rental Management | Interactive Demo</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <header class="header">
+    <div class="container nav">
+      <a class="brand" href="#top" aria-label="Car Rental Management home"><span class="brand-logo" aria-hidden="true">R</span><span>Rent<span class="accent">Drive</span><small>Portfolio demo</small></span></a>
+      <nav aria-label="Primary navigation"><a href="#fleet">Fleet</a><a href="#reservations">Reservations <span class="nav-count" id="nav-count">0</span></a><a class="source-link" href="https://github.com/Musfiq53062/Car-Rental-management" target="_blank" rel="noopener noreferrer">Java source ↗</a></nav>
+    </div>
+  </header>
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <span class="eyebrow"><span aria-hidden="true" class="pulse"></span> INTERACTIVE PORTFOLIO DEMO</span>
+          <h1>Find your <span>next ride.</span></h1>
+          <p>Explore six vehicles, compare daily rates and simulate a rental reservation in your browser.</p>
+          <div class="hero-actions"><a class="button primary" href="#fleet">Browse the fleet <span aria-hidden="true">→</span></a><a class="button secondary" href="#about">How it works</a></div>
+          <div class="hero-facts"><div><strong>6</strong><span>Demo vehicles</span></div><div><strong>30 days</strong><span>Maximum rental</span></div><div><strong>100%</strong><span>Synthetic data</span></div></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 520 300" role="presentation">
+            <defs><linearGradient id="body" x1="0" x2="1"><stop stop-color="#74e1d1"/><stop offset="1" stop-color="#199b9b"/></linearGradient><linearGradient id="glass" x1="0" x2="0" y1="0" y2="1"><stop stop-color="#c8eef8"/><stop offset="1" stop-color="#3b7e9e"/></linearGradient></defs>
+            <circle cx="372" cy="118" r="108" fill="#235368" opacity=".6"/><circle cx="372" cy="118" r="78" fill="none" stroke="#83d9cc" opacity=".25" stroke-width="2"/>
+            <path d="M14 237H506" stroke="#83cdd0" opacity=".32" stroke-width="2" stroke-dasharray="10 8"/>
+            <ellipse cx="260" cy="232" rx="206" ry="19" fill="#091826" opacity=".65"/>
+            <path d="M60 170c1-24 18-42 42-44l32-4 38-51c10-13 25-20 42-20h100c24 0 42 9 55 28l33 45 34 12c21 8 32 22 32 49v27H58z" fill="url(#body)" stroke="#b7f4ea" stroke-width="2"/>
+            <path d="M150 119l33-44c9-11 20-16 34-16h40v60zm120 0V59h43c22 0 35 9 47 24l25 36z" fill="url(#glass)" stroke="#113f54" stroke-width="4"/>
+            <path d="M66 177h45m291 0h55m-181-40h37m-111 0h30" fill="none" stroke="#e9ffff" stroke-width="6" stroke-linecap="round"/>
+            <path d="M255 121v85M73 206h381" fill="none" stroke="#17646a" opacity=".65" stroke-width="2"/>
+            <circle cx="142" cy="211" r="38" fill="#122337" stroke="#92d5d2" stroke-width="2"/><circle cx="142" cy="211" r="18" fill="#b4cbd8"/><circle cx="142" cy="211" r="7" fill="#203849"/>
+            <circle cx="388" cy="211" r="38" fill="#122337" stroke="#92d5d2" stroke-width="2"/><circle cx="388" cy="211" r="18" fill="#b4cbd8"/><circle cx="388" cy="211" r="7" fill="#203849"/>
+          </svg>
+          <div class="art-label"><strong>Choose. Quote. Reserve.</strong><span>Java desktop project · browser companion</span></div>
+        </div>
+      </div>
+    </section>
+    <div class="notice container" role="note"><strong>Demo only.</strong> No logins, personal details, actual vehicles or payment processing. Reservations are synthetic and stored only in this browser.</div>
+    <section class="container section" id="fleet">
+      <div class="section-heading"><div><p class="eyebrow dark">01 / VEHICLE CATALOG</p><h2>Choose your vehicle</h2><p>Filter the fleet and choose a valid rental period.</p></div><span id="fleet-count" class="soft-badge" aria-live="polite">6 vehicles</span></div>
+      <div class="filters">
+        <div class="field"><label for="pickup">Pickup date</label><input type="date" id="pickup" required></div>
+        <div class="field"><label for="return">Return date (exclusive)</label><input type="date" id="return" required></div>
+        <div class="field"><label for="search">Find a vehicle</label><input type="search" id="search" placeholder="e.g. SUV or compact" autocomplete="off"></div>
+        <div class="field"><label for="type">Vehicle category</label><select id="type"><option value="all">All categories</option><option>Hatchback</option><option>Sedan</option><option>Crossover</option><option>MPV</option><option>SUV</option></select></div>
+      </div>
+      <p class="status" id="date-status" role="status" aria-live="polite"></p>
+      <div id="fleet-grid" class="fleet-grid"></div>
+      <noscript><p>The interactive demonstration requires JavaScript. The Java source and project screenshots are available in the GitHub repository.</p></noscript>
+    </section>
+    <section class="container section" id="booking" aria-labelledby="booking-heading">
+      <div class="section-heading"><div><p class="eyebrow dark">02 / RESERVATION</p><h2 id="booking-heading">Booking summary</h2><p>Review the total before confirming a simulated rental.</p></div></div>
+      <div class="booking-grid">
+        <article class="summary-card" id="selected-card" aria-live="polite"><span class="soft-badge">No vehicle selected</span><h3>Pick a vehicle from the catalog</h3><p>Your selected model, rental dates and estimated cost will appear here.</p></article>
+        <article class="confirmation-card"><h3>Confirm your demo booking</h3><p>This is a demonstration of reservation rules, not a real rental service.</p><div class="steps"><span><b>1</b> Select vehicle and dates</span><span><b>2</b> Review price and availability</span><span><b>3</b> Confirm without payment</span></div><label class="checkbox"><input type="checkbox" id="confirm"> <span>I understand this is a simulated booking. No payment is processed.</span></label><button class="button primary full" type="button" id="reserve" disabled>Confirm reservation</button><p class="status" id="booking-status" role="status" aria-live="polite"></p></article>
+      </div>
+    </section>
+    <section class="container section" id="reservations">
+      <div class="section-heading"><div><p class="eyebrow dark">03 / LOCAL RESERVATIONS</p><h2>My demo reservations <span id="reservation-count" class="small-count">0</span></h2><p>View bookings saved in this browser, cancel one, or reset the demo.</p></div><button class="button secondary" type="button" id="reset">Reset demo</button></div>
+      <div id="reservations-list" class="reservations-list"></div><p class="status" role="status" id="reservation-status" aria-live="polite"></p>
+    </section>
+    <section class="container about" id="about">
+      <div><p class="eyebrow dark">04 / PROJECT CONTEXT</p><h2>Built as a Java desktop project.</h2><p>This lightweight companion mirrors the original rental calculations, date constraints and reservation-overlap rules in JavaScript. The actual desktop version uses Java 21 and Swing, local file persistence, password hashing and account-scoped bookings.</p><a class="button primary" href="https://github.com/Musfiq53062/Car-Rental-management" target="_blank" rel="noopener noreferrer">View source and readme ↗</a></div>
+      <div class="architecture"><span>Browser companion</span><strong>HTML · CSS · JavaScript</strong><div class="divider"></div><span>Desktop implementation</span><strong>Java 21 · Swing · OOP</strong><div class="divider"></div><span>Verified design</span><strong>Dates · pricing · overlap · cancellation</strong></div>
+    </section>
+  </main>
+  <footer class="footer"><div class="container"><div><strong>RentDrive · Car Rental Management</strong><p>Independent portfolio edition by Md. Musfiqur Rahman</p></div><div><a href="https://musfiq53062.github.io/Portfolio/">Portfolio ↗</a><a href="https://github.com/Musfiq53062/Car-Rental-management">GitHub ↗</a></div></div></footer>
+</body>
+</html>
